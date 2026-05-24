@@ -1,0 +1,831 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Makoporosh (Pty) Ltd</title>
+
+<!-- SEO -->
+<meta name="description" content="King Makoporosh Pty Ltd is a black-owned youth-led South African company offering professional services and government procurement solutions.">
+<meta name="keywords" content="Limpopo business, South African company, government supplier, youth-owned business, black-owned enterprise">
+<meta property="og:title" content="King Makoporosh (Pty) Ltd">
+<meta property="og:description" content="Professional services and procurement solutions across South Africa.">
+<meta property="og:type" content="website">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #1A56DB;
+  --primary-light: #3B82F6;
+  --dark: #0F1F4B;
+  --dark-2: #1E3A8A;
+  --light: #F5F9FF;
+  --white: #FFFFFF;
+  --green: #1D9E75;
+  --text: #5B6475;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+/* NAVIGATION */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: rgba(15,31,75,0.96);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 5%;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-brand {
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.nav-brand span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary-light);
+}
+
+.nav-cta {
+  background: var(--primary);
+  padding: 10px 20px;
+  border-radius: 6px;
+  color: white !important;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background:
+  radial-gradient(circle at top right, rgba(59,130,246,0.2), transparent 30%),
+  linear-gradient(135deg, #0F1F4B 0%, #102B6A 100%);
+  display: flex;
+  align-items: center;
+  padding: 140px 5% 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+  linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  padding: 10px 18px;
+  color: #C8DAFF;
+  margin-bottom: 2rem;
+  font-size: 13px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.7); opacity: 0.5; }
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 7vw, 80px);
+  line-height: 1.05;
+  color: white;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 span {
+  color: var(--primary-light);
+}
+
+.hero p {
+  color: rgba(255,255,255,0.72);
+  font-size: 19px;
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btn-primary,
+.btn-outline {
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+}
+
+.btn-outline:hover {
+  border-color: var(--primary-light);
+}
+
+/* TRUST BAR */
+.trust-bar {
+  background: #EEF5FF;
+  padding: 24px 5%;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  font-size: 14px;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* SECTIONS */
+section {
+  padding: 100px 5%;
+}
+
+.section-label {
+  color: var(--primary);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 54px);
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  color: var(--text);
+  max-width: 650px;
+  margin-bottom: 3rem;
+  font-size: 17px;
+}
+
+/* SERVICES */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: white;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 18px;
+  padding: 2rem;
+  transition: 0.35s;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(26,86,219,0.12);
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(26,86,219,0.1);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 1.5rem;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  font-size: 22px;
+  font-family: 'Playfair Display', serif;
+}
+
+.card p {
+  color: var(--text);
+}
+
+/* ABOUT */
+#about {
+  background: var(--dark);
+  color: white;
+}
+
+#about .section-title {
+  color: white;
+}
+
+#about .section-desc {
+  color: rgba(255,255,255,0.65);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 2.5rem;
+}
+
+.owner-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1A56DB, #3B82F6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 1.5rem;
+}
+
+.about-card h3 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.about-card p {
+  color: rgba(255,255,255,0.7);
+}
+
+.tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
+}
+
+.tag {
+  background: rgba(255,255,255,0.08);
+  border-radius: 100px;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.reg-box {
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 1.5rem;
+}
+
+.reg-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.reg-row span:first-child {
+  color: rgba(255,255,255,0.5);
+}
+
+/* TESTIMONIALS */
+#testimonials {
+  background: var(--light);
+}
+
+/* CONTACT */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.contact-card {
+  background: white;
+  border-radius: 18px;
+  padding: 2rem;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.contact-item {
+  margin-bottom: 1.5rem;
+}
+
+.contact-item h4 {
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+.contact-item p {
+  color: var(--text);
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.1);
+  margin-bottom: 1rem;
+  font-family: inherit;
+}
+
+form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+form button {
+  width: 100%;
+  padding: 14px;
+  background: var(--dark);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+form button:hover {
+  background: var(--primary);
+}
+
+/* WHATSAPP */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  padding: 14px 18px;
+  border-radius: 100px;
+  font-weight: bold;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: rgba(255,255,255,0.65);
+  padding: 3rem 5%;
+  text-align: center;
+}
+
+.footer-brand {
+  color: white;
+  font-size: 24px;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 1rem;
+}
+
+/* ANIMATIONS */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background: var(--dark);
+    flex-direction: column;
+    padding: 20px;
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    text-align: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-brand">
+      King Makoporosh
+      <span>Pty Ltd</span>
+    </div>
+  </div>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content fade-up">
+
+    <div class="hero-badge">
+      <div class="dot"></div>
+      CSD Registered Supplier · MAAA1686861
+    </div>
+
+    <h1>
+      Reliable Service Delivery
+      <span>for Businesses & Government.</span>
+    </h1>
+
+    <p>
+      Providing trusted personal and professional services across South Africa with integrity, compliance, and excellence. Officially registered with CIPC, CSD, and SARS as a compliant government supplier based in Limpopo.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">✔ 100% Black Owned</div>
+  <div class="trust-item">✔ Youth Owned</div>
+  <div class="trust-item">✔ CSD Registered</div>
+  <div class="trust-item">✔ SARS Compliant</div>
+  <div class="trust-item">✔ Government Supplier Ready
+  <div class="trust-item">✔ CIPC Registered</div>
+  <div class="trust-item">✔ Rural Youth Enterprise</div></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">Professional Services</h2>
+  <p class="section-desc">
+    We deliver quality services tailored for businesses, communities, and government institutions across South Africa.
+  </p>
+
+  <div class="services-grid">
+
+    <div class="card fade-up">
+      <div class="card-icon">🤝</div>
+      <h3>Personal Services</h3>
+      <p>Dedicated support and service delivery with professionalism and accountability.</p>
+    </div>
+
+    <div class="card fade-up">
+      <div class="card-icon">🏛️</div>
+      <h3>Government Procurement</h3>
+      <p>Fully compliant and registered to participate in government procurement opportunities.</p>
+    </div>
+
+    <div class="card fade-up">
+      <div class="card-icon">⚙️</div>
+      <h3>Business Solutions</h3>
+      <p>Reliable operational and business support services focused on efficiency and growth.</p>
+    </div>
+
+    <div class="card fade-up">
+      <div class="card-icon">🌍</div>
+      <h3>Community Development</h3>
+      <p>Empowering communities through service delivery, employment and local development.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+  <div class="about-grid">
+
+    <div class="fade-up">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Built on Trust & Purpose</h2>
+      <p class="section-desc">
+        King Makoporosh (Pty) Ltd is a proudly South African private company dedicated to service excellence, transformation, and community empowerment.
+      </p>
+    </div>
+
+    <div class="about-card fade-up">
+
+      <div class="owner-avatar">MK</div>
+
+      <h3>Masete Kingsly Makgatho</h3>
+
+      <p>Founder & Director · King Makoporosh (Pty) Ltd</p>
+
+      <div class="tags">
+        <div class="tag">100% Owner</div>
+        <div class="tag">100% Youth Owned</div>
+        <div class="tag">100% Black Owned</div>
+        <div class="tag">Limpopo, SA</div>
+      </div>
+
+      <div class="reg-box">
+
+        <div class="reg-row">
+          <span>Company Reg.</span>
+          <span>2026/097133/07</span>
+        </div>
+
+        <div class="reg-row">
+          <span>CSD Number</span>
+          <span>MAAA1686861</span>
+        </div>
+
+        <div class="reg-row">
+          <span>SARS Registered</span>
+          <span>Yes</span>
+        </div>
+
+        <div class="reg-row">
+          <span>Business Status</span>
+          <span>In Business</span>
+        </div>
+
+        <div class="reg-row">
+          <span>Enterprise Type</span>
+          <span>Private Company (Pty) Ltd</span>
+        </div>
+
+        <div class="reg-row">
+          <span>Registered</span>
+          <span>03 February 2026</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+
+  <div class="section-label">Testimonials</div>
+  <h2 class="section-title">What People Say</h2>
+
+  <div class="services-grid">
+
+    <div class="card fade-up">
+      <p>
+        “Professional, reliable and committed to delivering quality service.”
+      </p>
+      <h3>Government Client</h3>
+    </div>
+
+    <div class="card fade-up">
+      <p>
+        “Excellent communication and strong community values.”
+      </p>
+      <h3>Business Partner</h3>
+    </div>
+
+    <div class="card fade-up">
+      <p>
+        “A trusted youth-owned enterprise making a real impact.”
+      </p>
+      <h3>Community Member</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+  <div class="section-label">Contact Us</div>
+  <h2 class="section-title">Let's Work Together</h2>
+  <p class="section-desc">
+    Reach out for quotations, partnerships, procurement opportunities, or general enquiries.
+  </p>
+
+  <div class="contact-grid">
+
+    <div class="contact-card fade-up">
+
+      <div class="contact-item">
+        <h4>Phone</h4>
+        <p>062 979 3212 / 072 663 8849</p>
+      </div>
+
+      <div class="contact-item">
+        <h4>Email</h4>
+        <p>leja933.mk@gmail.com</p>
+      </div>
+
+      <div class="contact-item">
+        <h4>Address</h4>
+        <p>
+          238 Rasebilu Street<br>
+          Kromhoek Ga-Makgato<br>
+          Limpopo, 0716<br>
+          South Africa
+        </p>
+      </div>
+
+    </div>
+
+    <div class="contact-card fade-up">
+
+      <form action="https://formspree.io/f/yourformid" method="POST">
+
+        <input type="text" name="name" placeholder="Your Full Name" required>
+
+        <input type="email" name="email" placeholder="Your Email Address" required>
+
+        <input type="text" name="subject" placeholder="Subject">
+
+        <textarea name="message" placeholder="Type your message..." required></textarea>
+
+        <button type="submit">Send Message</button>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  <div class="footer-brand">
+    King Makoporosh (Pty) Ltd
+  </div>
+
+  <p>
+    Building opportunities through service excellence.<br><br>
+    © 2026 King Makoporosh (Pty) Ltd · Proudly South African<br><br>
+    CIPC Registration: 2026/097133/07<br>
+    CSD Number: MAAA1686861
+  </p>
+
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/27629793212" class="whatsapp-btn" target="_blank">
+  WhatsApp Us
+</a>
+
+<!-- SCRIPTS -->
+<script>
+
+function toggleMenu() {
+  document.querySelector('.nav-links').classList.toggle('active');
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+});
+
+document.querySelectorAll('.fade-up').forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
+```
